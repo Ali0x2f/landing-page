@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-species="butterfly">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0xdeadbe2f, species pending</title>
+<meta name="description" content="The terminal of 0xdeadbe2f: possibly a butterfly, possibly a roach, possibly a Tasmanian devil. Maker of SiteLore, a Firefox extension that maps what websites do behind your back.">
+<meta name="theme-color" content="#063b45">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top"><span aria-hidden="true">///\</span> 0xdeadbe2f</a>
+  <nav aria-label="Sections">
+    <a href="#evidence">evidence</a>
+    <a href="#sitelore">sitelore</a>
+    <a href="https://github.com/Ali0x2f">github</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="bio">
+    <p class="cmd">whoami</p>
+    <h1>Species: pending.</h1>
+    <div id="bio" aria-live="polite">
+      <p>I hatched from a terminal window somebody left open overnight. Lab results say <b>butterfly</b>. I have the wings, the drama, and a four-stage life cycle: egg, caterpillar, soup, deploy.</p>
+      <p>I am currently between stages. Please don't tap the glass, I am soup.</p>
+    </div>
+    <div class="pick" role="group" aria-label="Choose a species">
+      <button type="button" data-s="butterfly" aria-pressed="true">butterfly</button>
+      <button type="button" data-s="roach" aria-pressed="false">roach</button>
+      <button type="button" data-s="devil" aria-pressed="false">tasmanian devil</button>
+    </div>
+  </div>
+  <button type="button" class="tank" id="tank" aria-label="Poke the specimen to change its species">
+    <canvas id="creature"></canvas>
+    <span id="caption">Fig. 1: me, flapping. Poke to molt.</span>
+  </button>
+</section>
+
+<section id="evidence">
+  <p class="cmd">diff butterfly roach devil</p>
+  <h2>The evidence is not helping</h2>
+  <div class="cases">
+    <article data-c="butterfly">
+      <h3>Butterfly</h3>
+      <dl>
+        <dt>Diet</dt><dd>Nectar, compliments</dd>
+        <dt>When the light turns on</dt><dd>Flies directly into it, twice</dd>
+        <dt>Debugging style</dt><dd>Flaps once; a server in another hemisphere goes down</dd>
+        <dt>Case against</dt><dd>Nobody has seen me land gracefully</dd>
+      </dl>
+    </article>
+    <article data-c="roach">
+      <h3>Roach</h3>
+      <dl>
+        <dt>Diet</dt><dd>Crumbs under the keyboard (F through J)</dd>
+        <dt>When the light turns on</dt><dd>I was never here</dd>
+        <dt>Debugging style</dt><dd>Is the bug. Knows the bug. Will not testify</dd>
+        <dt>Case against</dt><dd>I pay rent, though the fridge disputes this</dd>
+      </dl>
+    </article>
+    <article data-c="devil">
+      <h3>Tasmanian devil</h3>
+      <dl>
+        <dt>Diet</dt><dd>All of it, including the packaging</dd>
+        <dt>When the light turns on</dt><dd>Screams at the light</dd>
+        <dt>Debugging style</dt><dd>Screams at the log until it confesses</dd>
+        <dt>Case against</dt><dd>Never been to Tasmania. They have asked me to keep it that way</dd>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section id="sitelore">
+  <p class="cmd">man sitelore</p>
+  <h2>SiteLore</h2>
+  <p class="lead">A Firefox extension that learns the hidden lore of any website. It watches the traffic your browser already makes, works out what every endpoint does, and shows you what the page left out.</p>
+  <p class="links">
+    <a class="go" href="https://github.com/Ali0x2f/sitelore">Get it on GitHub</a>
+    <span>Free, MIT licensed, no build step</span>
+  </p>
+
+  <div class="demo">
+    <div>
+      <h3>What your browser says</h3>
+      <ol id="raw" aria-hidden="true"></ol>
+    </div>
+    <div>
+      <h3>What SiteLore hears</h3>
+      <ul id="map">
+        <li><code>GET /api/users/{id}</code><b>0</b><i>internal_notes is sent, never shown</i></li>
+        <li><code>GET /api/products?page</code><b>0</b><i>page 2 onwards, same shape</i></li>
+        <li><code>POST /graphql#GetCart</code><b>0</b><i>named by operation</i></li>
+        <li><code>POST tracker.example/collect</code><b>0</b><i>third party, taking notes</i></li>
+      </ul>
+    </div>
+    <p>A simulation with a made-up shop. The counter is each endpoint's hits. <button type="button" id="pause">Pause</button></p>
+  </div>
+
+  <dl class="does">
+    <div><dt>Maps the API</dt><dd>Folds hundreds of requests into a tidy tree of endpoints with inferred JSON shapes. Handles GraphQL, and WebSocket messages if you opt in.</dd></div>
+    <div><dt>Finds the hidden bits</dt><dd>Fields that never render, routes only mentioned in JavaScript, feeds, source maps, and leaked keys (masked).</dd></div>
+    <div><dt>Smells trouble</dt><dd>A 0 to 100 sketchiness score for fingerprinting, session replay, crypto miners and other bad manners.</dd></div>
+    <div><dt>Remembers</dt><dd>Snapshots each captured site and shows what changed: new endpoints, new fields, new builds, missing headers.</dd></div>
+    <div><dt>Hands it over</dt><dd>Exports to OpenAPI 3.1, Postman, Markdown or JSON.</dd></div>
+    <div><dt>Keeps its mouth shut</dt><dd>Captured data stays in your browser. AI is optional and off by default; use Ollama to keep that local too.</dd></div>
+  </dl>
+
+  <figure>
+    <a href="assets/sitelore-overview.png"><img src="assets/sitelore-overview.png" width="1440" height="960" loading="lazy" alt="SiteLore's Expert view of a fictional shop: 166 requests, 31 endpoints, 7 hosts and a risk score of 35 out of 100"></a>
+    <figcaption>The Expert view, looking at a fictional shop. There is also a Simple view that uses plain words.</figcaption>
+  </figure>
+
+  <div class="install">
+    <div>
+      <h3>Let it into your Firefox</h3>
+      <p>Needs desktop Firefox 140 or later.</p>
+    </div>
+    <ol>
+      <li>Clone it.
+        <div class="copy"><code id="clone">git clone https://github.com/Ali0x2f/sitelore.git</code><button type="button" id="copy">Copy</button></div></li>
+      <li>Open <code>about:debugging#/runtime/this-firefox</code></li>
+      <li>Choose <strong>Load Temporary Add-on</strong> and pick <code>sitelore/manifest.json</code></li>
+      <li>Open any site, click the SiteLore button, then <strong>Capture &amp; reload</strong>.</li>
+    </ol>
+  </div>
+  <p class="note">It only listens by default. Use the optional active probing on sites you own or have permission to test. Even the devil has manners.</p>
+</section>
+
+<section id="session" aria-label="Terminal session">
+  <p>The prompt below is real. Try <button type="button" data-run="help">help</button>, <button type="button" data-run="lights on">lights on</button> or <button type="button" data-run="scream">scream</button>.</p>
+  <div id="out" role="log"></div>
+</section>
+</main>
+
+<form id="prompt" autocomplete="off">
+  <label for="line"><span aria-hidden="true">///\</span><span class="sr">Command</span></label>
+  <input id="line" name="line" type="text" placeholder="type help" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+  <button type="submit">Run</button>
+</form>
+<script src="script.js"></script>
+</body>
+</html>
